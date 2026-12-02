@@ -44,11 +44,14 @@ En el **config/routes.yaml** agregar:
 ```yaml
 manuel_translation:
     resource: "@ManuelTranslationBundle/src/Controller/"
-    type:     annotation
+    type:     attribute
     prefix:   /{_locale}/admin/trans
 #    requirements:
 #        _locale: "%locales_pattern%"
 ```
+
+> Compatible con Symfony 6.4 a 7.4. El tipo `annotation` ya no existe en Symfony 7: si tu proyecto
+> lo tenía, cámbialo a `attribute` (también válido en 6.4).
 
 En el **config/packages/security.yaml** ajustar el access_control para el admin de traducciones:
 
