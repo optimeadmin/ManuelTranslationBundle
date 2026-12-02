@@ -15,6 +15,7 @@ use ManuelAguirre\Bundle\TranslationBundle\Entity\TranslationRepository;
 use ManuelAguirre\Bundle\TranslationBundle\Http\ResponseGenerator;
 use Pagerfanta\Adapter\DoctrineORMAdapter;
 use Pagerfanta\Pagerfanta;
+use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -83,7 +84,7 @@ class ApiController extends AbstractController
     }
 
     #[Route("/{id}", name: "manuel_translation_api_update", methods: "PUT")]
-    public function update(Request $request, Translation $translation): Response
+    public function update(Request $request, #[MapEntity(id: 'id')] Translation $translation): Response
     {
         $translation = $this->serializer->deserialize(
             $request->getContent(),

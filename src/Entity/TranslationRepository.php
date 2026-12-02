@@ -38,9 +38,10 @@ class TranslationRepository extends ServiceEntityRepository implements Repositor
         }
 
         if (null !== $search) {
-            $part = $query->expr()->orX()
-                ->add('translation.code LIKE :search')
-                ->add('translation.values LIKE :search');
+            $part = $query->expr()->orX(
+                'translation.code LIKE :search',
+                'translation.values LIKE :search',
+            );
 
             $query->andWhere($part)
                 ->setParameter('search', "%$search%");
