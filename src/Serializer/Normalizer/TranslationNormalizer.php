@@ -13,13 +13,13 @@ namespace ManuelAguirre\Bundle\TranslationBundle\Serializer\Normalizer;
 use ManuelAguirre\Bundle\TranslationBundle\Entity\Translation;
 use ManuelAguirre\Bundle\TranslationBundle\Model\TranslationLastEdit;
 use Symfony\Component\PropertyAccess\PropertyAccessorInterface;
-use Symfony\Component\Serializer\Normalizer\ContextAwareDenormalizerInterface;
-use Symfony\Component\Serializer\Normalizer\ContextAwareNormalizerInterface;
+use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
+use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
 
 /**
  * @author Manuel Aguirre <programador.manuel@gmail.com>
  */
-class TranslationNormalizer implements ContextAwareNormalizerInterface, ContextAwareDenormalizerInterface
+class TranslationNormalizer implements NormalizerInterface, DenormalizerInterface
 {
     public function __construct(
         private PropertyAccessorInterface $propertyAccessor
@@ -81,5 +81,10 @@ class TranslationNormalizer implements ContextAwareNormalizerInterface, ContextA
     public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
         return $type == Translation::class;
+    }
+
+    public function getSupportedTypes(?string $format): array
+    {
+        return [Translation::class => true];
     }
 }
