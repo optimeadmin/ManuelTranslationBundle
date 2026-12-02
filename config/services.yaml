@@ -4,7 +4,6 @@ services:
         autoconfigure: true #
         bind:
             $locales: "%manuel_translation.locales%"
-            $activeLocales: "%manuel_translation.locales%"
             $cataloguesPath: "%manuel_translation.catalogues_path%"
             $backupDir: "%manuel_translation.translations_backup_dir%"
             $cacheDir: "%kernel.cache_dir%"
