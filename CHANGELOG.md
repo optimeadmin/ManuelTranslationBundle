@@ -5,9 +5,12 @@
 ### Requisitos
 
 - Symfony `^6.4 | ^7.0` (6.4 a 7.4) y PHP `>=8.1`.
-- Doctrine ORM `^2.14 | ^3.0` y DoctrineBundle `^2.8 | ^3.0`.
+- Doctrine ORM `^2.15 | ^3.0` y DoctrineBundle `^2.9 | ^3.0` (`#[MapEntity]` exige DoctrineBundle 2.9).
+- `symfony/twig-bridge` `^6.4.16 | ^7.0` y `symfony/mime`.
 - Todas las dependencias que usa el código están declaradas en `composer.json`, incluido `symfony/security-bundle`.
 - Pagerfanta ya no es dependencia.
+- **Symfony 7.0:** `twig-bridge` 7.0.x no compila las plantillas con versiones recientes de Twig (probado con Twig 3.31). En ese caso hay que usar una versión de Twig compatible o actualizar a Symfony 7.1+.
+- Probado: 6.4 (dependencias mínimas) y 7.4 completos, con PHP 8.4.24. Symfony 7.0.10 solo se probó con `twig-bridge` 7.1+ (PHP 8.5).
 
 ### Qué debes cambiar en tu proyecto
 
