@@ -158,7 +158,7 @@ class TranslationRepository extends ServiceEntityRepository implements Repositor
         return $query->getQuery()->getArrayResult();
     }
 
-    public function activesByFrontendDomains(array $frontendDomains = null): array
+    public function activesByFrontendDomains(?array $frontendDomains = null): array
     {
         $query = $this
             ->createQueryBuilder('translation')

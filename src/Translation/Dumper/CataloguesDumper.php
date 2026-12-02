@@ -36,16 +36,15 @@ class CataloguesDumper implements CacheWarmerInterface
         }
     }
 
-    /**
-     * @return bool
-     */
-    public function isOptional()
+    public function isOptional(): bool
     {
         return false;
     }
 
-    public function warmUp($cacheDir)
+    public function warmUp(string $cacheDir, ?string $buildDir = null): array
     {
         $this->dump();
+
+        return [];
     }
 }

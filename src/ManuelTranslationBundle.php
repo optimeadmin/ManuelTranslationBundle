@@ -12,7 +12,7 @@ use function dirname;
 
 class ManuelTranslationBundle extends Bundle
 {
-    public function build(ContainerBuilder $container)
+    public function build(ContainerBuilder $container): void
     {
         $container->addCompilerPass(new AddTranslatorLoadersPass());
         $container->addCompilerPass(new AddTranslatorResourcesPass(), PassConfig::TYPE_OPTIMIZE);

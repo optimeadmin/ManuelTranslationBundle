@@ -31,7 +31,7 @@ class ResponseGenerator
     public function forOne(
         Request $request,
         Translation $translation,
-        ConstraintViolationListInterface $errorList = null
+        ?ConstraintViolationListInterface $errorList = null
     ): Response {
         $data = $this->serializer->serialize($translation, 'json');
         $errors = $this->errorsToArray($errorList);
@@ -42,7 +42,7 @@ class ResponseGenerator
         );
     }
 
-    private function errorsToArray(ConstraintViolationListInterface $errorList = null): array
+    private function errorsToArray(?ConstraintViolationListInterface $errorList = null): array
     {
         if (null === $errorList || 0 === count($errorList)) {
             return [];

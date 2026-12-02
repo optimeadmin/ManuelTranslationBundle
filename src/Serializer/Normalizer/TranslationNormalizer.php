@@ -26,7 +26,7 @@ class TranslationNormalizer implements ContextAwareNormalizerInterface, ContextA
     ) {
     }
 
-    public function normalize(mixed $object, string $format = null, array $context = [])
+    public function normalize(mixed $object, ?string $format = null, array $context = []): array
     {
         return [
             'id' => $object->getId(),
@@ -42,7 +42,7 @@ class TranslationNormalizer implements ContextAwareNormalizerInterface, ContextA
         ];
     }
 
-    public function denormalize(mixed $data, string $type, string $format = null, array $context = [])
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
         if (isset($context['object_to_populate'])) {
             /** @var Translation $translation */
@@ -73,12 +73,12 @@ class TranslationNormalizer implements ContextAwareNormalizerInterface, ContextA
         return $translation;
     }
 
-    public function supportsNormalization(mixed $data, string $format = null, array $context = []): bool
+    public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
     {
         return $data instanceof Translation;
     }
 
-    public function supportsDenormalization(mixed $data, string $type, string $format = null, array $context = []): bool
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
         return $type == Translation::class;
     }

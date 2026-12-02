@@ -22,7 +22,7 @@ class TranslationExtensionRuntime implements RuntimeExtensionInterface
     ) {
     }
 
-    public function getTranslationsByDomain(string $domain, string $locale = null): array
+    public function getTranslationsByDomain(string $domain, ?string $locale = null): array
     {
         if (null === $locale) {
             $locale = $this->requestStack->getCurrentRequest()->getLocale();
@@ -31,7 +31,7 @@ class TranslationExtensionRuntime implements RuntimeExtensionInterface
         return $this->provider->byLocaleAndDomain($locale, $domain);
     }
 
-    public function getTranslationsByFrontendDomains(string|array $domains, string $locale = null): array
+    public function getTranslationsByFrontendDomains(string|array $domains, ?string $locale = null): array
     {
         if (null === $locale) {
             $locale = $this->requestStack->getCurrentRequest()->getLocale();
