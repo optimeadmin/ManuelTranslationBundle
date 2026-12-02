@@ -47,14 +47,19 @@ class ApiController extends AbstractController
     #[Route("", name: "manuel_translation_api_list", methods: "GET")]
     public function index(Request $request): Response
     {
+        // Se lee solo el query string (Request::get() está deprecado en 7.4). all() devuelve los valores
+        // tal cual llegan (string o array) y null si el parámetro no existe, igual que Request::get().
+        $params = $request->query->all();
+        $inactive = $params['inactive'] ?? null;
+
         $query = $this->translationRepository->getAllQueryBuilder(
-            $request->get('search'),
-            $request->get('domains'),
-            $request->get('frontendDomains'),
-            $request->get('inactive') && $request->get('inactive') !== 'false'
+            $params['search'] ?? null,
+            $params['domains'] ?? null,
+            $params['frontendDomains'] ?? null,
+            $inactive && $inactive !== 'false'
         );
 
-        if ($page = $request->get('page', false) and $perPage = $request->get('perPage', false)) {
+        if (($page = $request->query->getInt('page')) and ($perPage = $request->query->getInt('perPage'))) {
             $data = new Pagerfanta(new DoctrineORMAdapter($query, false));
             $data->setMaxPerPage($perPage);
             $data->setCurrentPage($page);
