@@ -59,7 +59,7 @@ class ApiController extends AbstractController
             $inactive && $inactive !== 'false'
         );
 
-        if (($page = $request->query->getInt('page')) and ($perPage = $request->query->getInt('perPage'))) {
+        if (($page = $this->intParam($params, 'page')) and ($perPage = $this->intParam($params, 'perPage'))) {
             if ($page < 1 || $perPage < 1) {
                 throw new BadRequestHttpException('Los parámetros "page" y "perPage" deben ser mayores a 0.');
             }
@@ -76,6 +76,27 @@ class ApiController extends AbstractController
         return $this->json($data, Response::HTTP_OK, [
             'X-Count' => count($data),
         ]);
+    }
+
+    /**
+     * Entero de un parámetro del query string: 0 si falta o está vacío; 400 si no es un entero.
+     * Se valida a mano porque InputBag::getInt() ignora los valores inválidos en 6.4 y lanza excepción en 7.x.
+     */
+    private function intParam(array $params, string $name): int
+    {
+        $value = $params[$name] ?? null;
+
+        if (null === $value || '' === $value) {
+            return 0;
+        }
+
+        $int = filter_var($value, FILTER_VALIDATE_INT, FILTER_NULL_ON_FAILURE);
+
+        if (null === $int) {
+            throw new BadRequestHttpException(sprintf('El parámetro "%s" debe ser un entero.', $name));
+        }
+
+        return $int;
     }
 
     #[Route("", name: "manuel_translation_api_create", methods: "POST")]

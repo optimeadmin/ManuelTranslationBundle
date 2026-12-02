@@ -20,7 +20,7 @@
 - **Paginación de `GET /api` sin Pagerfanta.** Mismo JSON y mismo `X-Count`. Cambios:
   - Una página fuera de rango devuelve una lista vacía (antes lanzaba una excepción).
   - `page` o `perPage` menores a 1 devuelven 400.
-  - `page` o `perPage` no numéricos se ignoran y se devuelve la lista completa (antes lanzaba una excepción).
+  - `page` o `perPage` que no sean enteros devuelven 400 (antes lanzaba una excepción).
 - `GET /api` lee los parámetros solo del query string (`Request::get()` está deprecado en 7.4).
 
 ### Eliminado
