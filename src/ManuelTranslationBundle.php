@@ -4,7 +4,6 @@ namespace ManuelAguirre\Bundle\TranslationBundle;
 
 use ManuelAguirre\Bundle\TranslationBundle\DependencyInjection\Compiler\AddTranslatorLoadersPass;
 use ManuelAguirre\Bundle\TranslationBundle\DependencyInjection\Compiler\AddTranslatorResourcesPass;
-use ManuelAguirre\Bundle\TranslationBundle\DependencyInjection\Compiler\LoggingTranslatorPass;
 use ManuelAguirre\Bundle\TranslationBundle\DependencyInjection\Compiler\ModifyTranslationsProfileTemplatePass;
 use Symfony\Component\DependencyInjection\Compiler\PassConfig;
 use Symfony\Component\DependencyInjection\ContainerBuilder;

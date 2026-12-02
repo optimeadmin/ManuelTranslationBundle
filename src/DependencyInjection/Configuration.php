@@ -4,7 +4,6 @@ namespace ManuelAguirre\Bundle\TranslationBundle\DependencyInjection;
 
 use Symfony\Component\Config\Definition\Builder\TreeBuilder;
 use Symfony\Component\Config\Definition\ConfigurationInterface;
-use function dd;
 use function rtrim;
 use function str_starts_with;
 

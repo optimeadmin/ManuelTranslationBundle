@@ -25,10 +25,6 @@ use function sort;
  */
 class Synchronizer
 {
-    const STATUS_SUCCESS = 1;
-    const STATUS_ERROR = 2;
-    const STATUS_CONFLICT = 3;
-
     public function __construct(
         private EntityManagerInterface $om,
         private TranslationRepository $translationRepository,

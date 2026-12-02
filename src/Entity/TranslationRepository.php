@@ -3,11 +3,9 @@
 namespace ManuelAguirre\Bundle\TranslationBundle\Entity;
 
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
-use Doctrine\ORM\Query;
 use Doctrine\Persistence\ManagerRegistry;
 use ManuelAguirre\Bundle\TranslationBundle\TranslationRepository as RepositoryInterface;
 use function array_filter;
-use function Doctrine\ORM\QueryBuilder;
 use function explode;
 use function is_iterable;
 
@@ -100,16 +98,6 @@ class TranslationRepository extends ServiceEntityRepository implements Repositor
             ->getArrayResult();
     }
 
-    public function codeExists($code)
-    {
-        return $this->createQueryBuilder('t')
-                ->select('COUNT(t.code)')
-                ->where('t.code = :code')
-                ->setParameter('code', $code)
-                ->getQuery()
-                ->getSingleScalarResult() > 0;
-    }
-
     public function saveTranslation(Translation $entity, $flush = true)
     {
         $this->getEntityManager()->persist($entity);
@@ -153,32 +141,6 @@ class TranslationRepository extends ServiceEntityRepository implements Repositor
         }
 
         return array_filter($domains);
-    }
-
-    public function inactiveByDomainAndCodes($domain, $codes)
-    {
-        return $this->createQueryBuilder('t')
-            ->update('ManuelTranslationBundle:Translation', 't')
-            ->set('t.active', 'false')
-            ->where('t.domain = :domain')
-            ->andWhere('t.code IN (:codes)')
-            ->andWhere('t.active = true')
-            ->setParameter('domain', $domain)
-            ->setParameter('codes', (array)$codes)
-            ->getQuery()
-            ->execute();
-    }
-
-    public function getOneArrayByCodeAndDomain($code, $domain)
-    {
-        return $this->createQueryBuilder('t')
-            ->select('t')
-            ->where('t.domain = :domain')
-            ->andWhere('t.code = :code')
-            ->setParameter('domain', $domain)
-            ->setParameter('code', $code)
-            ->getQuery()
-            ->getOneOrNullResult(Query::HYDRATE_ARRAY);
     }
 
     public function findByCodesAndDomains(array $data): array

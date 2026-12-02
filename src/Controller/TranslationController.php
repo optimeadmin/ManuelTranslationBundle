@@ -10,7 +10,6 @@
 
 namespace ManuelAguirre\Bundle\TranslationBundle\Controller;
 
-use ManuelAguirre\Bundle\TranslationBundle\Entity\Translation;
 use ManuelAguirre\Bundle\TranslationBundle\Entity\TranslationRepository;
 use ManuelAguirre\Bundle\TranslationBundle\Synchronization\Synchronizer;
 use ManuelAguirre\Bundle\TranslationBundle\Translation\CacheRemover;
