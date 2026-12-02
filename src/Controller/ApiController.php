@@ -10,16 +10,16 @@
 
 namespace ManuelAguirre\Bundle\TranslationBundle\Controller;
 
+use Doctrine\ORM\Tools\Pagination\Paginator;
 use ManuelAguirre\Bundle\TranslationBundle\Entity\Translation;
 use ManuelAguirre\Bundle\TranslationBundle\Entity\TranslationRepository;
 use ManuelAguirre\Bundle\TranslationBundle\Http\ResponseGenerator;
-use Pagerfanta\Adapter\DoctrineORMAdapter;
-use Pagerfanta\Pagerfanta;
 use Symfony\Bridge\Doctrine\Attribute\MapEntity;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\AsController;
+use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Component\Serializer\SerializerInterface;
@@ -60,9 +60,15 @@ class ApiController extends AbstractController
         );
 
         if (($page = $request->query->getInt('page')) and ($perPage = $request->query->getInt('perPage'))) {
-            $data = new Pagerfanta(new DoctrineORMAdapter($query, false));
-            $data->setMaxPerPage($perPage);
-            $data->setCurrentPage($page);
+            if ($page < 1 || $perPage < 1) {
+                throw new BadRequestHttpException('Los parámetros "page" y "perPage" deben ser mayores a 0.');
+            }
+
+            // Countable + Traversable: count() devuelve el total y al iterar se obtiene solo la página pedida.
+            $data = new Paginator($query, false);
+            $data->getQuery()
+                ->setFirstResult(($page - 1) * $perPage)
+                ->setMaxResults($perPage);
         } else {
             $data = $query->getQuery()->getResult();
         }
