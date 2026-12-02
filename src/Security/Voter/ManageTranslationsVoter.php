@@ -7,8 +7,8 @@ namespace ManuelAguirre\Bundle\TranslationBundle\Security\Voter;
 
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
+use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 use Symfony\Component\Security\Core\Authorization\Voter\Voter;
-use Symfony\Component\Security\Core\Security;
 use function in_array;
 
 /**
@@ -19,7 +19,7 @@ class ManageTranslationsVoter extends Voter
     const MANAGE_TRANSLATIONS = 'manage_translations';
 
     public function __construct(
-        private Security $security,
+        private AuthorizationCheckerInterface $authorizationChecker,
         private RequestStack $requestStack,
         private string $securityRole,
     ) {
@@ -32,7 +32,7 @@ class ManageTranslationsVoter extends Voter
 
     protected function voteOnAttribute(string $attribute, mixed $subject, TokenInterface $token): bool
     {
-        return $this->security->isGranted($this->securityRole) || $this->isLocalServer();
+        return $this->authorizationChecker->isGranted($this->securityRole) || $this->isLocalServer();
     }
 
     public function supportsAttribute(string $attribute): bool
