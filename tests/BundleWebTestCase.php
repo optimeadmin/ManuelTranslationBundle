@@ -10,7 +10,6 @@ use ManuelAguirre\Bundle\TranslationBundle\Entity\Translation;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\HttpKernel\KernelInterface;
-use Symfony\Component\Security\Core\User\InMemoryUser;
 
 /**
  * Base de los tests: arranca el Kernel de pruebas con SQLite en memoria y esquema creado.
@@ -82,8 +81,10 @@ abstract class BundleWebTestCase extends WebTestCase
 
     protected function loginAs(KernelBrowser $client, string $username): void
     {
-        $roles = 'admin' === $username ? ['ROLE_SUPER_ADMIN'] : ['ROLE_USER'];
+        // El provider en memoria genera una contraseña aleatoria, así que el usuario se carga de él
+        // (con un InMemoryUser creado a mano, el refresco del token fallaría y quedaría sin autenticar).
+        $user = static::getContainer()->get('security.user.provider.concrete.users')->loadUserByIdentifier($username);
 
-        $client->loginUser(new InMemoryUser($username, null, $roles), 'main');
+        $client->loginUser($user, 'main');
     }
 }

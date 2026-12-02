@@ -112,6 +112,14 @@ class Kernel extends BaseKernel
     }
 
     /**
+     * Directorio temporal donde el kernel de pruebas guarda caché y logs; tests/bootstrap.php lo limpia al empezar.
+     */
+    public static function baseVarDir(): string
+    {
+        return sys_get_temp_dir().'/manuel_translation_bundle';
+    }
+
+    /**
      * Varía por configuración y por versiones instaladas, para no reutilizar una caché de otra matriz (6.4 / 7.4).
      */
     private function getVarDir(): string
@@ -122,6 +130,6 @@ class Kernel extends BaseKernel
             $versions[] = InstalledVersions::getVersion($package);
         }
 
-        return sys_get_temp_dir().'/manuel_translation_bundle/'.md5(serialize([$this->bundleConfig, $versions]));
+        return self::baseVarDir().'/'.md5(serialize([$this->bundleConfig, $versions]));
     }
 }
