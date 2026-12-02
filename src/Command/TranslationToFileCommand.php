@@ -11,6 +11,7 @@
 namespace ManuelAguirre\Bundle\TranslationBundle\Command;
 
 use ManuelAguirre\Bundle\TranslationBundle\Synchronization\Synchronizer;
+use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
@@ -19,20 +20,16 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 /**
  * @author Manuel Aguirre <programador.manuel@gmail.com>
  */
+#[AsCommand(
+    name: 'manuel:translation:generate',
+    description: 'Copia todas las traducciones que están en la Base de datos a un archivo de texto',
+    aliases: ['manuel:translation:update'],
+)]
 class TranslationToFileCommand extends Command
 {
-    protected static $defaultName = 'manuel:translation:generate';
-
     public function __construct(private Synchronizer $synchronizer)
     {
         parent::__construct();
-    }
-
-    protected function configure(): void
-    {
-        $this
-            ->setDescription("Copia todas las traducciones que están en la Base de datos a un archivo de texto")
-            ->setAliases(['manuel:translation:update']);
     }
 
     protected function execute(InputInterface $input, OutputInterface $output): int

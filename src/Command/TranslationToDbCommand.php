@@ -13,6 +13,7 @@ namespace ManuelAguirre\Bundle\TranslationBundle\Command;
 use ManuelAguirre\Bundle\TranslationBundle\Synchronization\Synchronizer;
 use ManuelAguirre\Bundle\TranslationBundle\Synchronization\SyncResult;
 use ManuelAguirre\Bundle\TranslationBundle\Translation\Dumper\CataloguesDumper;
+use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
@@ -22,10 +23,12 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 /**
  * @author Manuel Aguirre <programador.manuel@gmail.com>
  */
+#[AsCommand(
+    name: 'manuel:translation:sync',
+    description: 'Sincroniza las traducciones que están en el archivo con la Base de datos',
+)]
 class TranslationToDbCommand extends Command
 {
-    protected static $defaultName = 'manuel:translation:sync';
-
     public function __construct(
         private Synchronizer $synchronizer,
         private CataloguesDumper $cataloguesDumper,
@@ -36,7 +39,6 @@ class TranslationToDbCommand extends Command
     protected function configure(): void
     {
         $this
-            ->setDescription("Sincroniza las traducciones que están en el archivo con la Base de datos")
             ->addOption('show-conflicts', null, InputOption::VALUE_NONE,
                 'Muestra las etiquetas con conflictos si las hay');
     }
